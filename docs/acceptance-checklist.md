@@ -77,9 +77,28 @@ npx playwright test --config playwright.live.config.ts -g "S4-1|S4-2"
 
 2026-12-08 結果：S4-1、S4-2 通過（3.0 分鐘）。兩組既有帳號從大廳登入後進同一房，打 7 局，客人 46 分、房主 32 分，客人獲勝。
 
+從大廳卡片進場、三個瀏覽器引擎（S4-4 線上同房、S4-5 單人配 1 個 AI）：
+
+```powershell
+$env:LIVE_ACCOUNTS_FILE='<帳號檔路徑>'
+$env:LIVE_SHOTS_DIR='<截圖資料夾>'   # 截圖把帳號名換成玩家 A／B、輸入框模糊
+npx playwright test --config playwright.prod.config.ts
+```
+
+2026-12-21 結果（正式站 commit 02fe211，與 main 一致）：房主 1440×900、客人 390×844。
+
+| 引擎 | S4-4 線上（局數） | S4-5 單人 1440／390（局數） | 遊戲端 console 錯誤／頁面錯誤／失敗請求 |
+|---|---|---|---|
+| chromium | 通過（7） | 通過（5／2） | 0／0／0 |
+| firefox | 通過（7） | 通過（5／4） | 0／0／0 |
+| webkit | 通過（7） | 通過（6／5） | 0／0／0 |
+
+- firefox 在大廳 game.yanchen.app 記到 `Image corrupt or truncated`：離開大廳時遊戲卡片圖片載入被中斷（`NS_BINDING_ABORTED`），同一批 webp 用 curl 下載是完整的 960×640。
+- webkit 開 trace 時每個 Playwright 呼叫平均約 370ms，線上局 20 分鐘只打到第 3 局；`playwright.prod.config.ts` 對 webkit 關掉 trace 後 4.3 分鐘打完。
+
 ## 5. VDD（影片驗收）
 
-正式站真實操作錄影，不改遊戲規則。播放頁：https://html.yanchen.app/sea-salt-videos/ 。mp4 放 [GitHub Release vdd-2026-12-08](https://github.com/yanchen184/sea-salt-paper-game/releases/tag/vdd-2026-12-08)。
+正式站真實操作錄影，不改遊戲規則。播放頁：https://html.yanchen.app/sea-salt-videos/ 。mp4 放 [GitHub Release vdd-2026-12-21](https://github.com/yanchen184/sea-salt-paper-game/releases/tag/vdd-2026-12-21)（目前播放頁用這版）與 [vdd-2026-12-08](https://github.com/yanchen184/sea-salt-paper-game/releases/tag/vdd-2026-12-08)。
 
 製作方式（帳號檔同 §4，不進 repo）：
 
@@ -92,8 +111,10 @@ node vdd/promo.mjs <素材資料夾>           # 宣傳片：標題卡＋真實�
 
 | 影片 | 長度 | 解析度 | 判定 |
 |---|---|---|---|
-| [sea-salt-acceptance.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-acceptance.mp4)（第 2 次錄） | 1:46 | 1920×1080 | pass |
-| [sea-salt-promo.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-promo.mp4)（第 2 次錄） | 0:56 | 1920×1080 | pass |
+| [sea-salt-acceptance.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-21/sea-salt-acceptance.mp4)（12-21） | 1:48 | 1920×1080 | pass |
+| [sea-salt-promo.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-21/sea-salt-promo.mp4)（12-21） | 0:56 | 1920×1080 | pass |
+| [sea-salt-acceptance.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-acceptance.mp4)（12-08 第 2 次錄） | 1:46 | 1920×1080 | pass |
+| [sea-salt-promo.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-promo.mp4)（12-08 第 2 次錄） | 0:56 | 1920×1080 | pass |
 | [sea-salt-acceptance-take1.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-acceptance-take1.mp4) | 1:44 | 1920×1080 | pass |
 | [sea-salt-promo-take1.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-promo-take1.mp4) | 0:56 | 1920×1080 | pass（有一格換頁過渡畫面） |
 
@@ -102,6 +123,9 @@ node vdd/promo.mjs <素材資料夾>           # 宣傳片：標題卡＋真實�
 - 開頭雙方大廳正常，帳號名稱已模糊；從大廳進遊戲、開房、用房號加入。
 - 第一局字幕與畫面動作一致（例：打出兩條魚 → 從牌庫多抽 1 張）。
 - 結尾雙方畫面同一位贏家與同一比分：第 2 次錄玩家甲 42：30，第 1 次錄玩家乙 42：30。
+- 12-21 版開頭在大廳點「海鹽與紙」卡片的開始遊戲；共 6 局，結尾雙方同為玩家乙 40：26。
+
+2026-12-21 發布驗證：播放頁兩個網域（html.yanchen.app、html-yanchen-app.pages.dev）讀回與本機檔逐位元相同；Playwright 開播放頁，兩支影片都載入 vdd-2026-12-21 並播放 4 秒（長度 107.5 秒、56.5 秒，寬 1920）。
 
 2026-12-08 發布驗證：播放頁 HTTP 200；兩支 mp4 的 Content-Length 與本機檔案大小一致；Playwright 開播放頁，兩支影片都能載入並播放約 4 秒、未停住。
 

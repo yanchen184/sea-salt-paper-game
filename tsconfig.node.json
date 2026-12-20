@@ -14,6 +14,6 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "vitest.board.config.ts", "playwright.config.ts", "playwright.live.config.ts", "playwright.manual.config.ts", "scripts", "tests"],
+  "include": ["vite.config.ts", "vitest.board.config.ts", "playwright.config.ts", "playwright.live.config.ts", "playwright.manual.config.ts", "playwright.prod.config.ts", "scripts", "tests"],
   "exclude": ["tests/server"]
 }

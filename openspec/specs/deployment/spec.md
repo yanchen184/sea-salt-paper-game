@@ -34,6 +34,8 @@ push 到 `main` SHALL 先跑測試，通過後自動部署 Cloudflare Worker 到
 | main 自動部署 | S4-1 | `tests/live/deploy.spec.ts` | `[S4-1] 線上版本就是 main 的最新 commit，對局伺服器有回應` | 已驗 |
 | main 自動部署 | S4-2 | `tests/live/deploy.spec.ts` | `[S4-2] 兩個獨立瀏覽器 context 在線上網址完成一整局` | 已驗 |
 | main 自動部署 | S4-3 | `tests/live/deploy.spec.ts` | `[S4-3] 一個瀏覽器在線上網址開單人遊戲配 1 個 AI，打完一整場` | 未驗 |
+| main 自動部署 | S4-4 | `tests/live/lobby-card.spec.ts` | `[S4-4] 兩個大廳帳號從大廳卡片進場（1440＋390），同房打到結算` | 已驗（2026-12-21） |
+| main 自動部署 | S4-5 | `tests/live/lobby-card.spec.ts` | `[S4-5] 從大廳卡片進場，1440 與 390 各開單人配 1 個 AI 打到結算` | 已驗（2026-12-21） |
 | 公開流程圖 | S7-1 | `tests/e2e/flow-page.spec.ts` | `[S7-1] 匯出頁顯示與本機 Flow Board 相同的節點分欄、驗收條件與測試狀態` | 已驗 |
 | 公開流程圖 | S7-2 | `tests/e2e/flow-page.spec.ts` | `[S7-2] 線上版唯讀：沒有領取按鈕、領取紀錄、commit 清單，也不連即時同步` | 已驗 |
 | 公開流程圖 | S7-3 | `tests/e2e/flow-page.spec.ts` | `[S7-3] 頁面標示建置時的 commit；CI 用 VITE_COMMIT_SHA／GITHUB_SHA，本機用 HEAD` | 已驗 |
@@ -42,3 +44,4 @@ push 到 `main` SHALL 先跑測試，通過後自動部署 Cloudflare Worker 到
 - S4-1、S4-2 於 2026-12-08 對正式站執行通過：設定 `LIVE_LOBBY_ORIGIN=https://game.yanchen.app` 與 `LIVE_ACCOUNTS_FILE`（帳號檔不進 repo）後，`tests/e2e/helpers.ts` 的 `signInToLobby` 改用既有帳號呼叫大廳 `/api/auth/login`，不註冊新帳號。
 - 2026-12-08 GitHub Actions 已停用，`.github/workflows/deploy-salt.yml` 沒有執行；本次以 `npx wrangler deploy` 手動部署。
 - S4-3 本次沒有執行。
+- S4-4、S4-5 於 2026-12-21 以 `playwright.prod.config.ts` 對正式站（commit 02fe211）在 chromium、firefox、webkit 各跑一次，全部通過；結果表在 `docs/acceptance-checklist.md` §4。
