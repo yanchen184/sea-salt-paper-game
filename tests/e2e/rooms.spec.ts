@@ -7,7 +7,7 @@ test('[A1-1] 未登入大廳只看得到登入按鈕，按下轉到大廳登入�
   await page.goto('./')
   await expect(page.getByTestId('nickname')).toHaveCount(0)
   await page.getByTestId('lobby-login').click()
-  await expect(page).toHaveURL((url) => url.origin === LOBBY_ORIGIN && (url.searchParams.get('return') ?? '').startsWith(`http://localhost:${WEB_PORT}/sea-salt-paper/`))
+  await expect(page).toHaveURL((url) => url.origin === LOBBY_ORIGIN && (url.searchParams.get('return') ?? '').startsWith(`http://localhost:${WEB_PORT}/sea-salt-paper-game/`))
 })
 
 test('[A1-1] 登入後暱稱預設為大廳名稱，1–12 字才能建立或加入', async ({ browser }) => {

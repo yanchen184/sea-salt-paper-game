@@ -13,7 +13,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: [['list'], ['json', { outputFile: 'node_modules/.tmp/playwright-results.json' }]],
   use: {
-    baseURL: `http://localhost:${WEB_PORT}/sea-salt-paper/`,
+    baseURL: `http://localhost:${WEB_PORT}/sea-salt-paper-game/`,
     trace: 'retain-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
@@ -32,7 +32,7 @@ export default defineConfig({
     },
     {
       command: `npx vite --host localhost --port ${WEB_PORT} --strictPort`,
-      url: `http://localhost:${WEB_PORT}/sea-salt-paper/`,
+      url: `http://localhost:${WEB_PORT}/sea-salt-paper-game/`,
       env: { VITE_LOBBY_ORIGIN: LOBBY_ORIGIN, GAME_SERVER },
       reuseExistingServer: false,
       timeout: 180_000,
