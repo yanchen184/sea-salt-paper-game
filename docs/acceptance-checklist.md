@@ -79,7 +79,7 @@ npx playwright test --config playwright.live.config.ts -g "S4-1|S4-2"
 
 ## 5. VDD（影片驗收）
 
-正式站真實操作錄影，不改遊戲規則。播放頁：https://html.yanchen.app/sea-salt-videos/ 。mp4 放 [GitHub Release vdd-2026-12-08](https://github.com/yanchen184/sea-salt-paper/releases/tag/vdd-2026-12-08)。
+正式站真實操作錄影，不改遊戲規則。播放頁：https://html.yanchen.app/sea-salt-videos/ 。mp4 放 [GitHub Release vdd-2026-12-08](https://github.com/yanchen184/sea-salt-paper-game/releases/tag/vdd-2026-12-08)。
 
 製作方式（帳號檔同 §4，不進 repo）：
 
@@ -92,10 +92,10 @@ node vdd/promo.mjs <素材資料夾>           # 宣傳片：標題卡＋真實�
 
 | 影片 | 長度 | 解析度 | 判定 |
 |---|---|---|---|
-| [sea-salt-acceptance.mp4](https://github.com/yanchen184/sea-salt-paper/releases/download/vdd-2026-12-08/sea-salt-acceptance.mp4)（第 2 次錄） | 1:46 | 1920×1080 | pass |
-| [sea-salt-promo.mp4](https://github.com/yanchen184/sea-salt-paper/releases/download/vdd-2026-12-08/sea-salt-promo.mp4)（第 2 次錄） | 0:56 | 1920×1080 | pass |
-| [sea-salt-acceptance-take1.mp4](https://github.com/yanchen184/sea-salt-paper/releases/download/vdd-2026-12-08/sea-salt-acceptance-take1.mp4) | 1:44 | 1920×1080 | pass |
-| [sea-salt-promo-take1.mp4](https://github.com/yanchen184/sea-salt-paper/releases/download/vdd-2026-12-08/sea-salt-promo-take1.mp4) | 0:56 | 1920×1080 | pass（有一格換頁過渡畫面） |
+| [sea-salt-acceptance.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-acceptance.mp4)（第 2 次錄） | 1:46 | 1920×1080 | pass |
+| [sea-salt-promo.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-promo.mp4)（第 2 次錄） | 0:56 | 1920×1080 | pass |
+| [sea-salt-acceptance-take1.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-acceptance-take1.mp4) | 1:44 | 1920×1080 | pass |
+| [sea-salt-promo-take1.mp4](https://github.com/yanchen184/sea-salt-paper-game/releases/download/vdd-2026-12-08/sea-salt-promo-take1.mp4) | 0:56 | 1920×1080 | pass（有一格換頁過渡畫面） |
 
 逐格檢查（contact sheet 每秒一格）：
 
